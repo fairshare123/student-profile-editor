@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/student-profile-editor/static/css/main.d936de1a.css",
-    "main.js": "/student-profile-editor/static/js/main.a2219f94.js",
+    "main.js": "/student-profile-editor/static/js/main.38a042e6.js",
     "static/js/453.bd326c43.chunk.js": "/student-profile-editor/static/js/453.bd326c43.chunk.js",
     "index.html": "/student-profile-editor/index.html",
     "main.d936de1a.css.map": "/student-profile-editor/static/css/main.d936de1a.css.map",
-    "main.a2219f94.js.map": "/student-profile-editor/static/js/main.a2219f94.js.map",
+    "main.38a042e6.js.map": "/student-profile-editor/static/js/main.38a042e6.js.map",
     "453.bd326c43.chunk.js.map": "/student-profile-editor/static/js/453.bd326c43.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.d936de1a.css",
-    "static/js/main.a2219f94.js"
+    "static/js/main.38a042e6.js"
   ]
 }
