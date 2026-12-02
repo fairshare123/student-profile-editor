@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import ProfileForm from "./components/ProfileForm";
 import ProfilePreview from "./components/ProfilePreview";
 import { usePhotoUrl } from "./hooks/usePhotoUrl";
+import PracticePage from "./practice/PracticePage";
 import "./App.css";
 
 const EMPTY_PROFILE = {
@@ -19,6 +20,8 @@ export default function App() {
   const [values, setValues] = useState(EMPTY_PROFILE);
   // The last profile that passed validation and was saved
   const [saved, setSaved] = useState(null);
+  // Which tab is open: the homework or the practice exercises
+  const [page, setPage] = useState("editor");
 
   const formPhotoUrl = usePhotoUrl(values.photo);
   const savedPhotoUrl = usePhotoUrl(saved ? saved.photo : null);
@@ -49,8 +52,21 @@ export default function App() {
           Student Profile <em>Editor</em>
         </h1>
         <p>Fill in your details and save to see your profile card.</p>
+        <nav className="tabs" aria-label="Pages">
+          <button type="button" aria-pressed={page === "editor"} onClick={() => setPage("editor")}>
+            Profile Editor
+          </button>
+          <button type="button" aria-pressed={page === "practice"} onClick={() => setPage("practice")}>
+            Practice &amp; Challenges
+          </button>
+        </nav>
       </header>
 
+      {page === "practice" ? (
+        <main className="practice-main">
+          <PracticePage />
+        </main>
+      ) : (
       <main className="layout">
         <ProfileForm values={values} setField={setField} photoUrl={formPhotoUrl} onSave={handleSave} />
 
@@ -74,6 +90,7 @@ export default function App() {
           )}
         </section>
       </main>
+      )}
 
       <footer className="app-footer">
         <p>Dipika Aryal · Web Programming © 2026</p>

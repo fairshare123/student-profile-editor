@@ -85,3 +85,71 @@ test("a valid form shows the Profile Preview card", () => {
   expect(card).toHaveTextContent("SQL");
   expect(screen.getByAltText("Dipika Aryal")).toHaveAttribute("src", "blob:fake-photo");
 });
+
+describe("Practice & Challenges tab", () => {
+  function openPractice() {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Practice & Challenges" }));
+  }
+
+  test("Exercise 1 locks the textarea at 200 characters", () => {
+    openPractice();
+    const bio = screen.getByLabelText("Your bio");
+    fireEvent.change(bio, { target: { value: "x".repeat(250) } });
+    expect(bio.value.length).toBe(200);
+    expect(bio).toBeDisabled();
+  });
+
+  test("Exercise 2 validates, thanks the user and resets", () => {
+    openPractice();
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByText("Name is required.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Name", { selector: "#ex2-name" }), { target: { value: "Dipika" } });
+    fireEvent.change(screen.getByLabelText("Email", { selector: "#ex2-email" }), { target: { value: "d@gachon.ac.kr" } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hi" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByText("Thank you, Dipika! I'll be in touch.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Name", { selector: "#ex2-name" }).value).toBe("");
+  });
+
+  test("Exercise 3 warns after more than 3 skills", () => {
+    openPractice();
+    ["HTML", "CSS", "React", "SQL"].forEach((s) => fireEvent.click(screen.getAllByLabelText(s)[0]));
+    expect(screen.getByText("Please select at most 3 skills.")).toBeInTheDocument();
+  });
+
+  test("Feedback form keeps Submit disabled until required fields are filled", () => {
+    openPractice();
+    const submit = screen.getByRole("button", { name: "Submit feedback" });
+    expect(submit).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Student name"), { target: { value: "Dipika" } });
+    fireEvent.change(screen.getByLabelText("Student ID (8 digits)"), { target: { value: "1234" } });
+    fireEvent.click(screen.getByLabelText("5 stars"));
+    fireEvent.click(submit);
+    expect(screen.getByText("Student ID must be exactly 8 digits.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Student ID (8 digits)"), { target: { value: "20241234" } });
+    fireEvent.click(submit);
+    expect(screen.getByText("Thank you, Dipika! Your feedback was sent.")).toBeInTheDocument();
+  });
+
+  test("Wizard: Next stays disabled until the step is valid, Previous keeps data", () => {
+    openPractice();
+    const next = () => screen.getByRole("button", { name: "Next" });
+    expect(screen.getByText("Step 1 of 3")).toBeInTheDocument();
+    expect(next()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Name", { selector: "#rw-name" }), { target: { value: "Dipika" } });
+    fireEvent.change(screen.getByLabelText("Email", { selector: "#rw-email" }), { target: { value: "d@gachon.ac.kr" } });
+    fireEvent.click(next());
+    expect(screen.getByText("Step 2 of 3")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Username"), { target: { value: "dip ika" } });
+    fireEvent.change(screen.getByLabelText("Password"), { target: { value: "secret123" } });
+    fireEvent.change(screen.getByLabelText("Confirm password"), { target: { value: "secret123" } });
+    expect(next()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Username"), { target: { value: "dipika" } });
+    fireEvent.click(next());
+    expect(screen.getByText("Step 3 of 3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+    fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+    expect(screen.getByLabelText("Name", { selector: "#rw-name" }).value).toBe("Dipika");
+  });
+});
