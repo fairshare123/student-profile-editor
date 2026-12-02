@@ -77,14 +77,14 @@ export default function ProfileForm({ values, setField, photoUrl, onSave }) {
           id="studentId"
           type="text"
           inputMode="numeric"
-          placeholder="10 digits"
+          placeholder="9 digits"
           value={values.studentId}
-          // keep digits only, and at most 10 of them
-          onChange={(e) => setField("studentId", e.target.value.replace(/\D/g, "").slice(0, 10))}
+          // keep digits only, and at most 9 of them
+          onChange={(e) => setField("studentId", e.target.value.replace(/\D/g, "").slice(0, 9))}
           onBlur={markTouched("studentId")}
           {...errorProps("studentId")}
         />
-        <p className="hint">{values.studentId.length} / 10 digits</p>
+        <p className="hint">{values.studentId.length} / 9 digits</p>
         {renderError("studentId")}
       </div>
 

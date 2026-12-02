@@ -11,7 +11,7 @@ const photo = new File(["x"], "me.png", { type: "image/png" });
 
 function fillValidForm() {
   fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Dipika Aryal" } });
-  fireEvent.change(screen.getByLabelText("Student ID"), { target: { value: "2024123456" } });
+  fireEvent.change(screen.getByLabelText("Student ID"), { target: { value: "202412345" } });
   fireEvent.change(screen.getByLabelText("Major"), { target: { value: "Computer Engineering" } });
   fireEvent.click(screen.getByLabelText("Year 2"));
   fireEvent.change(screen.getByLabelText("Bio"), { target: { value: "I enjoy paintings and SQL." } });
@@ -31,17 +31,17 @@ test("shows every required error when saving an empty form", () => {
   expect(screen.getByText("Your card will appear here after you save.")).toBeInTheDocument();
 });
 
-test("student ID must be exactly 10 digits, and letters are ignored", () => {
+test("student ID must be exactly 9 digits, and letters are ignored", () => {
   render(<App />);
   const id = screen.getByLabelText("Student ID");
 
   fireEvent.change(id, { target: { value: "12ab345" } });
   expect(id.value).toBe("12345");
   fireEvent.blur(id);
-  expect(screen.getByText("Student ID must be exactly 10 digits.")).toBeInTheDocument();
+  expect(screen.getByText("Student ID must be exactly 9 digits.")).toBeInTheDocument();
 
-  fireEvent.change(id, { target: { value: "2024123456" } });
-  expect(screen.queryByText("Student ID must be exactly 10 digits.")).not.toBeInTheDocument();
+  fireEvent.change(id, { target: { value: "202412345" } });
+  expect(screen.queryByText("Student ID must be exactly 9 digits.")).not.toBeInTheDocument();
 });
 
 test("bio counter updates live and 200+ characters is an error", () => {
@@ -81,7 +81,7 @@ test("a valid form shows the Profile Preview card", () => {
   const card = screen.getByRole("article");
   expect(card).toHaveTextContent("Dipika Aryal");
   expect(card).toHaveTextContent("Computer Engineering");
-  expect(card).toHaveTextContent("2024123456");
+  expect(card).toHaveTextContent("202412345");
   expect(card).toHaveTextContent("SQL");
   expect(screen.getByAltText("Dipika Aryal")).toHaveAttribute("src", "blob:fake-photo");
 });

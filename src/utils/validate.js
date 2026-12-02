@@ -20,8 +20,8 @@ export function validate(values) {
 
   if (!values.studentId) {
     errors.studentId = "Please enter your student ID.";
-  } else if (!/^\d{10}$/.test(values.studentId)) {
-    errors.studentId = "Student ID must be exactly 10 digits.";
+  } else if (!/^\d{9}$/.test(values.studentId)) {
+    errors.studentId = "Student ID must be exactly 9 digits.";
   }
 
   if (!values.major) {
