@@ -105,10 +105,12 @@ export default function RegistrationWizard() {
 
       <div className="wizard-buttons">
         {step > 1 && <button type="button" className="secondary" onClick={() => setStep(step - 1)}>Previous</button>}
+        {/* Different keys make React create a new button, so the click on Next
+            can't turn into a click on Register when step 3 appears */}
         {step < 3 ? (
-          <button type="button" className="primary" disabled={!stepValid} onClick={() => setStep(step + 1)}>Next</button>
+          <button key="next" type="button" className="primary" disabled={!stepValid} onClick={() => setStep(step + 1)}>Next</button>
         ) : (
-          <button type="submit" className="primary">Register</button>
+          <button key="register" type="submit" className="primary">Register</button>
         )}
       </div>
     </form>
